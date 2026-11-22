@@ -1,0 +1,22 @@
+name: Master Runner smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  connectivity:
+    if: github.repository == 'hillstreet-ph/master-runner'
+    runs-on: [self-hosted, linux, x64, hillstreet-railway]
+    timeout-minutes: 5
+    steps:
+      - name: Runner environment check
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${RUNNER_OS}" = Linux
+          test -n "${RUNNER_NAME}"
+          echo 'GitHub job dispatched to the approved shell runner.'
+          echo 'Docker build / Docker Hub publish intentionally not tested.'
