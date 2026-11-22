@@ -1,0 +1,23 @@
+# Copy into an approved repository as .github/workflows/master-runner-smoke.yml
+# Approval of this repository in GitHub's runner group is REQUIRED.
+name: HillStreet Master Runner smoke
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: master-runner-smoke-${{ github.repository }}
+  cancel-in-progress: true
+jobs:
+  test-connection:
+    runs-on: [self-hosted, linux, x64, hillstreet-railway]
+    timeout-minutes: 5
+    steps:
+      - name: Verify assignment only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${RUNNER_OS}" = Linux
+          test -n "${RUNNER_NAME}"
+          echo "Connected to an approved runner."
+          echo "No project code or Docker daemon executed."
