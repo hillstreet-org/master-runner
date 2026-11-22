@@ -14,9 +14,9 @@ Central configuration for a **GitHub organization-scoped** self-hosted runner, u
 
 ## Railway target
 
-The dedicated service is already present, but not deployed:
+The dedicated Railway service is deployed, but end-to-end runner operation and GitHub runner-group policy have not been verified:
 
-- Project: **Open Box Runner** (`7edb2297-8141-4fe4-92a9-803e184c9d4d`)
+- Project: **master-runner** (`7edb2297-8141-4fe4-92a9-803e184c9d4d`)
 - Environment: **production** (`7e946ec6-cc4d-4372-91e7-32791e9b838a`)
 - Service: **Master Runner** (`ab378bb8-87d4-4064-81b8-e18317aafdbc`)
 
@@ -60,3 +60,13 @@ jobs:
 ## Verification
 
 Run `bash tests/smoke.sh` to perform static configuration checks. Passing this test does not prove GitHub registration, Railway deployment, job scheduling, or cost status.
+
+## Verified runner and Docker Hub status (2026-11-23)
+
+- Railway service **Master Runner** is connected to `hillstreet-ph/master-runner` on `main`, and its latest deployment status was **SUCCESS**.
+- Runtime logs show that GitHub assigned the runner an Open-Box Docker job. The job **failed** at `docker/setup-buildx-action@v3` because no Docker daemon socket is available.
+- The legacy `RUNNER_TOKEN` still appears in Railway variable names but is no longer used by this repository's entrypoint. Remove it through a secure Railway settings review after confirming it is unreferenced.
+- `GITHUB_RUNNER_PAT` appears in Railway's variable names, but a value's presence does not prove sufficient GitHub organization permissions. An exposed token should be replaced with a least-privilege one.
+- GitHub organization runner listing is not authorized by the connected GitHub app (HTTP 403), so current runner-group membership and online state cannot be verified through that connector.
+- Docker Hub's existing `hillstreet/open-box` image repository was found. Image **publishing** from this runner is not configured, and Docker Hub's paid Autobuild feature must not be enabled as a free solution.
+- Review `docs/PROJECT_ROLLOUT.md`, `docs/DOCKER_HUB.md`, and `templates/repository-smoke.yml` before opting in any repository.
