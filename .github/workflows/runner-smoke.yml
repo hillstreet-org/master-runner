@@ -20,3 +20,13 @@ jobs:
           test -n "${RUNNER_NAME}"
           echo 'GitHub job dispatched to the approved shell runner.'
           echo 'Docker build / Docker Hub publish intentionally not tested.'
+      - name: Check out trusted master-runner repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate runner lifecycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tests/smoke.sh
+          bash tests/lifecycle.sh
