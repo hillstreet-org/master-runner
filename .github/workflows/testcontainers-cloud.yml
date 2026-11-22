@@ -1,0 +1,58 @@
+name: Reusable Testcontainers Cloud integration tests
+
+# Explicitly called by an approved application repository.
+# No push, pull_request or schedule trigger; each run consumes cloud trial minutes.
+on:
+  workflow_call:
+    inputs:
+      setup_command:
+        description: "Approved dependency installation command run in the caller's source tree"
+        type: string
+        required: false
+        default: "true"
+      test_command:
+        description: "Approved Testcontainers-based integration test command"
+        type: string
+        required: true
+    secrets:
+      TC_CLOUD_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  integration-tests:
+    if: github.repository_owner == 'hillstreet-ph' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: testcontainers-cloud-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      - name: Check out the trusted calling repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install approved test dependencies
+        shell: bash
+        env:
+          TC_SETUP_COMMAND: ${{ inputs.setup_command }}
+        run: |
+          set -euo pipefail
+          bash -euo pipefail -c "$TC_SETUP_COMMAND"
+
+      - name: Connect Testcontainers Cloud
+        uses: atomicjar/testcontainers-cloud-setup-action@v1
+        with:
+          token: ${{ secrets.TC_CLOUD_TOKEN }}
+          wait: true
+
+      - name: Run approved integration tests
+        shell: bash
+        env:
+          TC_TEST_COMMAND: ${{ inputs.test_command }}
+        run: |
+          set -euo pipefail
+          bash -euo pipefail -c "$TC_TEST_COMMAND"
