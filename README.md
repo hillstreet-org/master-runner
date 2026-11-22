@@ -70,3 +70,7 @@ Run `bash tests/smoke.sh` to perform static configuration checks. Passing this t
 - GitHub organization runner listing is not authorized by the connected GitHub app (HTTP 403), so current runner-group membership and online state cannot be verified through that connector.
 - Docker Hub's existing `hillstreet/open-box` image repository was found. Image **publishing** from this runner is not configured, and Docker Hub's paid Autobuild feature must not be enabled as a free solution.
 - Review `docs/PROJECT_ROLLOUT.md`, `docs/DOCKER_HUB.md`, and `templates/repository-smoke.yml` before opting in any repository.
+
+## Organization vs personal runners and duplicate registrations
+
+See [Runner identity and deduplication](docs/RUNNER_IDENTITY_AND_DEDUP.md) for the verified organization runner IDs, a safe stale-registration cleanup procedure, scope limits for personal repositories, and the required credentials and cost gates.
