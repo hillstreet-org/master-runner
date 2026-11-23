@@ -1,0 +1,60 @@
+name: Free-first pull request quality checks
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: master-runner-review-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review-gate:
+    if: github.repository == 'hillstreet-ph/master-runner'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out proposed changes
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate runner shell syntax and regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n entrypoint.sh
+          bash tests/smoke.sh
+          bash tests/lifecycle.sh
+      - name: Check Linear issue reference (advisory)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+          value = os.environ.get("PR_TITLE", "") + "\n" + os.environ.get("PR_BODY", "")
+          found = sorted(set(re.findall(r"\b[A-Z][A-Z0-9]{1,9}-[1-9][0-9]*\b", value)))
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          message = ("Linked issue references: " + ", ".join(found)) if found else (
+              "No Linear-style issue reference in PR title/body. Add the issue key before release."
+          )
+          if summary:
+              with open(summary, "a", encoding="utf-8") as file:
+                  file.write("### PR linkage\n" + message + "\n")
+          print(message)
+          PY
+      - name: Explain AI review and merge policy
+        if: always()
+        shell: bash
+        run: |
+          echo "AI reviews are advisory; do not treat model comments as required human approvals."
+          echo "No merge or production deploy permissions are granted to this workflow."
