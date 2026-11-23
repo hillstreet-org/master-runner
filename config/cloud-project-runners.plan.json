@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "planning-manifest",
+  "deployment_enabled": false,
+  "source": "verified-existing-hillstreet-services",
+  "scheduler": {
+    "provider": "existing-cloud-host-only",
+    "github_actions_required": false,
+    "woodpecker_required": false,
+    "cloudflare_worker_optional": true,
+    "extra_hosting_allowed": false
+  },
+  "constraints": {
+    "no_local_execution": true,
+    "no_new_paid_subscriptions": true,
+    "no_unapproved_provider_overage": true,
+    "no_shared_project_credentials": true,
+    "enable_release_automation": false,
+    "trust_only_default_branch_for_execution": true
+  },
+  "project_runners": [
+    {
+      "id": "open-box",
+      "repository": "hillstreet-ph/open-box",
+      "workspace": "/data/project-runners/open-box",
+      "separate_queue": "open-box",
+      "capabilities": [
+        "lint",
+        "test",
+        "review"
+      ],
+      "docker_build": "unverified-daemonless",
+      "deployment": "manual-release-gate",
+      "enabled": false
+    },
+    {
+      "id": "open-connect",
+      "repository": "hillstreet-ph/open-connect",
+      "workspace": "/data/project-runners/open-connect",
+      "separate_queue": "open-connect",
+      "capabilities": [
+        "lint",
+        "test",
+        "review"
+      ],
+      "docker_build": "unverified-daemonless",
+      "deployment": "manual-release-gate",
+      "enabled": false
+    },
+    {
+      "id": "open-system",
+      "repository": "hillstreet-ph/open-system",
+      "workspace": "/data/project-runners/open-system",
+      "separate_queue": "open-system",
+      "capabilities": [
+        "lint",
+        "test",
+        "review"
+      ],
+      "docker_build": "unverified-daemonless",
+      "deployment": "manual-release-gate",
+      "enabled": false
+    },
+    {
+      "id": "open-claw",
+      "repository": "hillstreet-ph/open-claw",
+      "workspace": "/data/project-runners/open-claw",
+      "separate_queue": "open-claw",
+      "capabilities": [
+        "lint",
+        "test",
+        "review"
+      ],
+      "docker_build": "unverified-daemonless",
+      "deployment": "manual-release-gate",
+      "enabled": false
+    }
+  ]
+}
