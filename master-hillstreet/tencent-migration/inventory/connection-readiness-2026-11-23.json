@@ -1,0 +1,60 @@
+{
+  "schema": "hillstreet.connection-readiness/v1",
+  "parent": "master-hillstreet",
+  "target_region": "ap-hongkong",
+  "observed_date": "2026-11-23",
+  "mode": "read-only",
+  "evidence": [
+    {
+      "system": "tencent-tokenhub-cli",
+      "device": "connected-mac",
+      "install": "present",
+      "shell_path": "configured-and-verified",
+      "saved_site": "cn",
+      "saved_region": "ap-guangzhou",
+      "auth_status_exit": 1,
+      "international_hongkong_session": "not-verified",
+      "action": "Do not overwrite legacy profile; authorize separate international site/profile before Tencent API inventory"
+    },
+    {
+      "system": "chatgpt-tencent-plugin",
+      "state": "private-plugin-created-prior-session",
+      "authenticated_resource_inventory": "unverified"
+    },
+    {
+      "system": "composio",
+      "state": "tool-search-responsive",
+      "tencent_cos_cvm_dts_api": "not-discovered",
+      "login_flow": "auth-method-error-not-diagnosed-to-specific-provider"
+    },
+    {
+      "system": "supabase",
+      "state": "existing-two-projects-active-healthy",
+      "region": "ap-southeast-1",
+      "action": "preserve-current-production-until-tested-migration"
+    },
+    {
+      "system": "github",
+      "state": "migration-pr-15-open-draft",
+      "action": "retain-draft-no-unreviewed-auto-merge"
+    }
+  ],
+  "deduplication_policy": {
+    "logical_parent": "master-hillstreet",
+    "preserve_existing_provider_resources": true,
+    "delete_duplicate_data": false,
+    "remove_duplicate_config_only_after_dependency_check": true
+  },
+  "credential_handling": {
+    "credential_values_committed": false,
+    "existing_credentials_revoked": false,
+    "previously_pasted_credentials_used": false,
+    "login_requires_provider_authorization": true
+  },
+  "gates": {
+    "new_paid_resources": false,
+    "unapproved_transfer": false,
+    "singapore_deletion": false,
+    "production_cutover": false
+  }
+}
