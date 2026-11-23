@@ -1,0 +1,72 @@
+{
+  "schema": "hillstreet.shared-agent-runtime/v1",
+  "parent": "master-hillstreet",
+  "default_country": "Hong Kong SAR",
+  "default_region": "ap-hongkong",
+  "logical_group": "master-hillstreet-hk-prod-hermes-openclaw",
+  "state": "existing-railway-project-observed-target-single-host-not-deployed",
+  "sources": {
+    "railway_project": {
+      "name": "open-system",
+      "id": "d42d3394-bffe-442b-ba37-e1d2bf55edce",
+      "region": "existing-asia-southeast1-region-not-migrated"
+    },
+    "hermes": {
+      "service": "hermes-agent",
+      "service_id": "5d4c2e23-6fd4-43ed-9aac-310e8b75cfff",
+      "docker_image": "hillstreet/open-system:v0.23.3-compat-90d3575439f3467684a8aaf362480f5da2192743",
+      "persistent_volume": "hermes-agent-volume",
+      "latest_deployment": "SUCCESS"
+    },
+    "openclaw": {
+      "service": "OpenClaw",
+      "service_id": "f2f1a533-80a1-434d-a82b-3e9d23171c1b",
+      "docker_image": "hillstreet/open-claw@sha256:5e1fd9c3d26840fb4fd34111315e343f2758ea4def9231334d67eaab613725ba",
+      "persistent_volume": "openclaw-volume",
+      "latest_deployment": "SLEEPING"
+    },
+    "other_live_services_exist": true
+  },
+  "target": {
+    "provider": "tencent-cloud",
+    "server_class": "Lighthouse-or-CVM-monthly-subscription-after-cost-and-capacity-approval",
+    "physical_host_count": 1,
+    "host_allocated": false,
+    "deployed": false,
+    "orchestration": "two isolated containers/processes sharing host, separate state and service identities",
+    "kubernetes_required": false,
+    "shared_public_gateway": "only-after-authentication-and-network-review",
+    "data_volumes": {
+      "hermes": "dedicated-mounted-volume",
+      "openclaw": "dedicated-mounted-volume"
+    },
+    "no_shared_credentials": true,
+    "minimum_runtime_requirements_verified": false,
+    "cost_approved": false
+  },
+  "skill_consistency": {
+    "package": "@tencent-adm/tencent-lighthouse-expert",
+    "package_version": "1.0.0",
+    "clients": [
+      "Codex",
+      "OpenCode",
+      "OpenClaw",
+      "Hermes Agent"
+    ],
+    "installed_locally": true,
+    "sha256_prefix": "f29e292911d5768d12",
+    "file_hashes_match": true,
+    "oauth_authorized": false
+  },
+  "gates": {
+    "source_services_preserved": true,
+    "source_data_backup_verified": false,
+    "destination_restore_verified": false,
+    "network_and_port_isolation_verified": false,
+    "host_resource_capacity_verified": false,
+    "health_and_rollback_verified": false,
+    "automated_cutover_enabled": false,
+    "source_deletion_enabled": false,
+    "additional_paid_host_provisioning_enabled": false
+  }
+}
