@@ -1,0 +1,131 @@
+{
+  "schema": "hillstreet.multi-project-governance/v1",
+  "parent": "master-hillstreet",
+  "default_language": "en",
+  "default_country": "Hong Kong SAR",
+  "default_region": {
+    "tencent": "ap-hongkong",
+    "cos": "ap-hongkong"
+  },
+  "existing_region_policy": "preserve-and-audit",
+  "naming_pattern": "<project>-hk-<environment>-<component>",
+  "scope": "catalog-and-control-plan-only",
+  "runner_source_of_truth": "config/cloud-project-runners.plan.json",
+  "projects": [
+    {
+      "slug": "hillstreet",
+      "logical_name": "hillstreet-hk-prod-web",
+      "repository": "hillstreet-ph/hillstreet",
+      "sentry_slug": "hillstreet",
+      "docker_repository": null,
+      "railway_project": null,
+      "runner": {
+        "queue": "hillstreet",
+        "workspace": "/data/project-runners/hillstreet",
+        "enabled": false
+      }
+    },
+    {
+      "slug": "open-box",
+      "logical_name": "open-box-hk-prod-app",
+      "repository": "hillstreet-ph/open-box",
+      "sentry_slug": "open-box",
+      "docker_repository": "hillstreet/open-box",
+      "railway_project": "b65f4f52-404d-4dcb-be94-14a76f9d55ff",
+      "runner": {
+        "queue": "open-box",
+        "workspace": "/data/project-runners/open-box",
+        "enabled": false
+      }
+    },
+    {
+      "slug": "open-connect",
+      "logical_name": "open-connect-hk-prod-api",
+      "repository": "hillstreet-ph/open-connect",
+      "sentry_slug": "open-connect",
+      "docker_repository": "hillstreet/open-connect",
+      "railway_project": "0a87be1b-4e00-42a2-94b6-a2f79e0eed2b",
+      "runner": {
+        "queue": "open-connect",
+        "workspace": "/data/project-runners/open-connect",
+        "enabled": false
+      }
+    },
+    {
+      "slug": "open-system",
+      "logical_name": "open-system-hk-prod-api",
+      "repository": "hillstreet-ph/open-system",
+      "sentry_slug": "open-system",
+      "docker_repository": "hillstreet/open-system",
+      "railway_project": "d42d3394-bffe-442b-ba37-e1d2bf55edce",
+      "runner": {
+        "queue": "open-system",
+        "workspace": "/data/project-runners/open-system",
+        "enabled": false
+      }
+    },
+    {
+      "slug": "open-claw",
+      "logical_name": "open-claw-hk-prod-gateway",
+      "repository": "hillstreet-ph/open-claw",
+      "sentry_slug": "open-claw",
+      "docker_repository": "hillstreet/open-claw",
+      "railway_project": "1f72b91b-411b-43ec-a80f-5a7b2ff842ed",
+      "runner": {
+        "queue": "open-claw",
+        "workspace": "/data/project-runners/open-claw",
+        "enabled": false
+      }
+    },
+    {
+      "slug": "open-teleset",
+      "logical_name": "open-teleset-hk-prod-app",
+      "repository": "hillstreet-ph/open-teleset",
+      "sentry_slug": "open-teleset",
+      "docker_repository": "hillstreet/open-teleset",
+      "railway_project": null,
+      "runner": {
+        "queue": "open-teleset",
+        "workspace": "/data/project-runners/open-teleset",
+        "enabled": false
+      }
+    },
+    {
+      "slug": "open-tgate",
+      "logical_name": "open-tgate-hk-prod-gateway",
+      "repository": "hillstreet-ph/open-tgate",
+      "sentry_slug": "open-tgate",
+      "docker_repository": "hillstreet/open-tgate",
+      "railway_project": null,
+      "runner": {
+        "queue": "open-tgate",
+        "workspace": "/data/project-runners/open-tgate",
+        "enabled": false
+      }
+    },
+    {
+      "slug": "open-automation",
+      "logical_name": "open-automation-hk-prod-worker",
+      "repository": "hillstreet-ph/open-automation",
+      "sentry_slug": "open-automation",
+      "docker_repository": "hillstreet/open-automation",
+      "railway_project": null,
+      "runner": {
+        "queue": "open-automation",
+        "workspace": "/data/project-runners/open-automation",
+        "enabled": false
+      }
+    }
+  ],
+  "discovery_metadata": {
+    "github": "repository-exists",
+    "sentry": "project-exists",
+    "docker_hub": "namespace-repository-visible",
+    "railway": "project-id-known-not-service-runtime-verified",
+    "linear": "only-workspace-team-KAI-verified-for-all",
+    "tencent": "hong-kong-resource-inventory-not-verified",
+    "existing_supabase_regions": [
+      "ap-southeast-1"
+    ]
+  }
+}

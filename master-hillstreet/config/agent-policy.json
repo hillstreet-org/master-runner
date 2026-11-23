@@ -1,0 +1,53 @@
+{
+  "schema": "hillstreet.agent-safety-policy/v1",
+  "parent": "master-hillstreet",
+  "mode": "design-only",
+  "roles": [
+    "planner",
+    "reviewer",
+    "fixer",
+    "tester",
+    "security-validator",
+    "release-auditor",
+    "observability-triage"
+  ],
+  "isolation": {
+    "project_specific_queues": true,
+    "project_specific_workspaces": true,
+    "project_specific_secrets_required": true,
+    "untrusted_pr_secrets_allowed": false,
+    "shared_docker_socket_allowed": false
+  },
+  "release": {
+    "review_prs_only": true,
+    "auto_fix_to_separate_pr": true,
+    "auto_merge_unreviewed": false,
+    "auto_deploy": false,
+    "signed_release_required": true,
+    "tests_required": true,
+    "rollback_required": true
+  },
+  "models": {
+    "selection": "free-first-verification-required",
+    "free_tier_max_cost_usd": 0,
+    "paid_fallback_enabled": false,
+    "max_unapproved_spend_usd": 0,
+    "provider_account_creation_automated": false,
+    "verified_live_models": []
+  },
+  "infrastructure": {
+    "reuse_existing_railway": true,
+    "allow_paid_kubernetes_provisioning": false,
+    "allow_new_paid_services": false,
+    "allow_unverified_cloud_region_migration": false,
+    "tencent_target_region": "ap-hongkong",
+    "preserve_singapore_resources": true
+  },
+  "status": {
+    "agents_deployed": false,
+    "independent_project_runners_online_verified": false,
+    "sentry_alerts_configured_verified": false,
+    "linear_auto_triage_configured_verified": false,
+    "production_rollback_rehearsed": false
+  }
+}
