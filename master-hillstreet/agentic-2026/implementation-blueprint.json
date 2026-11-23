@@ -1,0 +1,259 @@
+{
+  "schema": "hillstreet.agentic-implementation-blueprint/v1",
+  "parent": "master-hillstreet",
+  "language": "en",
+  "target_country": "Hong Kong SAR",
+  "target_tencent_region": "ap-hongkong",
+  "created_on": "2026-11-23",
+  "deployment_mode": "staged-not-production-autonomous",
+  "evidence": {
+    "report": {
+      "title": "The World's Most Practical Agentic-Driven Digital Service Groups 2026",
+      "publisher": "Omdia",
+      "author": "Raymond Zhan",
+      "published": "2026-05",
+      "nature": "research-analysis-not-Tencent-API-operating-manual"
+    },
+    "current_files": [
+      "master-hillstreet/config/projects.json",
+      "master-hillstreet/config/agent-policy.json",
+      "master-hillstreet/migrations/railway-compute-tencent-data/plan.json"
+    ],
+    "github_pr19": "draft-unmerged",
+    "github_pr20": "merged-contract-only",
+    "railway_runner": {
+      "project": "7edb2297-8141-4fe4-92a9-803e184c9d4d",
+      "state": "online-last-successful-deployment"
+    },
+    "github_ci_issue": "KAI-18 startup_failure zero jobs on runner smoke dispatch",
+    "system_agents": {
+      "hermes": "online",
+      "teamily": "online",
+      "openclaw": "sleeping"
+    },
+    "tencentdb_and_cos_hong_kong": "no-authorized-operational-destination-verified"
+  },
+  "omdia_dimensions": [
+    {
+      "id": "D1",
+      "label": "Agentic AI-driven R&D Effectiveness",
+      "weight_percent": 30,
+      "report_page": 9,
+      "implementation": [
+        "tested pull request fixes",
+        "multi-agent development workflow",
+        "code-review and security separation"
+      ],
+      "evidence_metrics": [
+        "approved_pr_first_pass_tests",
+        "lead_time_to_verified_fix",
+        "human_review_audit"
+      ],
+      "baseline": "not-measured"
+    },
+    {
+      "id": "D2",
+      "label": "Product & Service Reinvention",
+      "weight_percent": 25,
+      "report_page": 9,
+      "implementation": [
+        "project-specific use-case registry",
+        "end-user health and availability checks",
+        "capability-to-business-outcome measurement"
+      ],
+      "evidence_metrics": [
+        "verified_user_workflow_success",
+        "service_incidents_before_after"
+      ],
+      "baseline": "not-measured"
+    },
+    {
+      "id": "D3",
+      "label": "AI-powered Internal Operation Excellence",
+      "weight_percent": 25,
+      "report_page": 9,
+      "implementation": [
+        "Sentry incident triage",
+        "Linear ticket creation and status",
+        "repeatable rollback and incident records"
+      ],
+      "evidence_metrics": [
+        "verified_alert_to_issue_latency",
+        "mean_time_to_resolution"
+      ],
+      "baseline": "not-measured"
+    },
+    {
+      "id": "D4",
+      "label": "AI Stack Readiness",
+      "weight_percent": 10,
+      "report_page": 9,
+      "implementation": [
+        "AgentOps and model routing",
+        "project-scoped Agent Brain",
+        "tool/API guardrails",
+        "FinOps and observability"
+      ],
+      "evidence_metrics": [
+        "tool_authentication_success_rate",
+        "project_acl_test_pass_rate",
+        "monthly_spend_usd"
+      ],
+      "baseline": "not-measured"
+    },
+    {
+      "id": "D5",
+      "label": "Organizational Readiness",
+      "weight_percent": 10,
+      "report_page": 9,
+      "implementation": [
+        "single parent governance",
+        "change-control roles",
+        "documented decisions and review"
+      ],
+      "evidence_metrics": [
+        "reviewed_production_changes",
+        "policy_exceptions"
+      ],
+      "baseline": "not-measured"
+    }
+  ],
+  "architecture": {
+    "source_control": "GitHub hillstreet-ph",
+    "orchestration": "existing master-runner; do not create additional runner infrastructure",
+    "applications_compute": "existing Railway services",
+    "databases_target": "TencentDB for PostgreSQL ap-hongkong; pending account authentication, compatibility and approved pricing",
+    "object_storage_target": "Tencent COS ap-hongkong; pending destination identity and object checksums",
+    "legacy_databases": "keep Supabase and Railway PostgreSQL until independent backup, restore, parity and app canary",
+    "observability": [
+      "Sentry",
+      "Linear",
+      "Railway health",
+      "GitHub CI"
+    ],
+    "knowledge": "one logical Agent Brain; no running endpoint verified",
+    "identity": "per-agent, per-project credentials and least-privilege roles",
+    "communications": "authenticated reference events only with source provenance; no unrestricted memory or secret broadcast"
+  },
+  "agents": {
+    "clients": [
+      "codex",
+      "opencode",
+      "openclaw",
+      "hermes",
+      "qoder",
+      "teamily"
+    ],
+    "job_roles": [
+      "planner",
+      "code-author",
+      "reviewer",
+      "tester",
+      "security-validator",
+      "incident-triage",
+      "release-auditor"
+    ],
+    "controls": {
+      "cross_project_secret_sharing": false,
+      "untrusted_pr_credentials": false,
+      "auto_merge_production": false,
+      "auto_deploy_production": false,
+      "self_heal_production_mutations": false,
+      "external_secret_dump": false
+    }
+  },
+  "workflow": {
+    "states": [
+      "event_received",
+      "scope_validated",
+      "evidence_collected",
+      "plan_proposed",
+      "patch_in_separate_pr",
+      "tests_run",
+      "security_review",
+      "human_release_approval",
+      "canary_monitored",
+      "rollback_or_complete"
+    ],
+    "automated_through": "security_review",
+    "production_release_requires_approval": true,
+    "deterministic_idempotency_key_required": true,
+    "event_sources": [
+      "github",
+      "sentry",
+      "linear",
+      "approved-agent-output"
+    ],
+    "free_model_first": {
+      "enabled_as_policy": true,
+      "entitlement_validation_required": true,
+      "paid_fallback_enabled": false,
+      "budget_usd_without_approval": 0
+    }
+  },
+  "project_inventory": [
+    "hillstreet",
+    "open-box",
+    "open-connect",
+    "open-system",
+    "open-claw",
+    "open-teleset",
+    "open-tgate",
+    "open-automation"
+  ],
+  "readiness_gates": {
+    "github_actions_smoke_passing": false,
+    "sentry_to_linear_live_path_verified": false,
+    "agent_brain_endpoint_verified": false,
+    "qoder_teamily_live_sync_verified": false,
+    "cross_project_acl_tests_passed": false,
+    "tencent_international_oauth_verified": false,
+    "tencentdb_hk_destination_verified": false,
+    "cos_hk_destination_verified": false,
+    "supabase_backup_restore_verified": false,
+    "railway_to_tencent_private_or_tls_path_verified": false,
+    "rollback_proved": false,
+    "per_project_production_health_verified": false
+  },
+  "prohibited_now": [
+    "create_billable_resources",
+    "move_private_data",
+    "delete_source_databases",
+    "disable_waf",
+    "merge_unreviewed_pr",
+    "auto_deploy_production",
+    "share_agent_secrets"
+  ],
+  "milestones": [
+    {
+      "id": "P0",
+      "name": "Restore CI evidence and Tencent read-only access",
+      "completion": "GitHub Actions test job passes; Tencent OAuth and destination inventory independently verified",
+      "state": "blocked"
+    },
+    {
+      "id": "P1",
+      "name": "Validate one Agent Brain test client and scoped knowledge contract",
+      "completion": "isolated Qoder/Teamily sample reference round-trip with ACL and idempotency",
+      "state": "blocked"
+    },
+    {
+      "id": "P2",
+      "name": "Restore PostgreSQL and COS backups to Tencent nonproduction destination",
+      "completion": "verified independent restore, schema and object parity, approved budget",
+      "state": "blocked"
+    },
+    {
+      "id": "P3",
+      "name": "Railway canary for one general-purpose project",
+      "completion": "authentication, database, object storage, alerts and rollback proven",
+      "state": "blocked"
+    },
+    {
+      "id": "P4",
+      "name": "Scale project-by-project and measure Omdia dimensions",
+      "completion": "all required acceptance tests and evidence recorded",
+      "state": "blocked"
+    }
+  ]
+}
