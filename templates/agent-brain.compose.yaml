@@ -1,0 +1,34 @@
+# Development-only reference. Do not deploy automatically to Railway.
+# Current Docker Hub image supports linux/arm64 only. No published amd64 manifest.
+services:
+  agent-brain-db:
+    image: hillstreet/ai-agent-brain@sha256:5ff7fa1e5ccac45e03f74e050563d06f700d65eacc286a7809303d1d44c91782
+    platform: linux/arm64
+    restart: "no"
+    environment:
+      POSTGRES_DB: agent_brain
+      POSTGRES_USER: agent_brain_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/agent_brain_db_password
+    secrets:
+      - agent_brain_db_password
+    volumes:
+      - agent_brain_data:/var/lib/postgresql/data
+    networks:
+      - agent_brain_private
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    # No public ports, host mounts, model provider keys, or Docker daemon access.
+networks:
+  agent_brain_private:
+    internal: true
+volumes:
+  agent_brain_data:
+secrets:
+  agent_brain_db_password:
+    file: ${AGENT_BRAIN_SECRET_FILE:?point to a protected existing password file}
