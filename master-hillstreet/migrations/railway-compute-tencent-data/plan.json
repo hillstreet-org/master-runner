@@ -1,0 +1,141 @@
+{
+  "schema": "hillstreet.railway-tencent-data-migration/v1",
+  "parent": "master-hillstreet",
+  "language": "en",
+  "country": "Hong Kong SAR",
+  "region": "ap-hongkong",
+  "mode": "read-only-target-design",
+  "verified_on": "2026-11-23",
+  "deployment": {
+    "compute_provider": "railway",
+    "compute_retain_existing": true,
+    "database_provider": "tencentdb-postgresql",
+    "database_service": "managed-postgres",
+    "object_provider": "tencent-cos",
+    "kafka_or_redis_provisioning": "not-authorized",
+    "single_logical_parent": true,
+    "new_railway_service": false,
+    "new_tencent_server": false,
+    "tencent_database_destination": {
+      "instance_id": null,
+      "endpoint": null,
+      "port": null,
+      "region": "ap-hongkong",
+      "credentials_secret_ref": null,
+      "status": "unverified"
+    },
+    "tencent_object_destination": {
+      "bucket": null,
+      "region": "ap-hongkong",
+      "endpoint": null,
+      "credentials_secret_ref": null,
+      "status": "unverified"
+    }
+  },
+  "known_existing": [
+    {
+      "logical_project": "open-box",
+      "railway_project_id": "b65f4f52-404d-4dcb-be94-14a76f9d55ff",
+      "app_service_id": "3c9c8d2b-6677-4261-88be-11e0c4c9be2a",
+      "postgres_source": "supabase-or-other-dependencies-to-audit",
+      "storage_source": "open-box-volume-and-supabase-storage",
+      "target_status": "not-cut-over"
+    },
+    {
+      "logical_project": "open-connect",
+      "railway_project_id": "0a87be1b-4e00-42a2-94b6-a2f79e0eed2b",
+      "app_service_id": "bcf78b0e-a637-4382-88ce-0297dafbca63",
+      "postgres_source": "railway-postgres-and-supabase-open_connect-both-present",
+      "storage_source": "supabase-and-other-dependencies-to-audit",
+      "target_status": "not-cut-over"
+    },
+    {
+      "logical_project": "open-system",
+      "railway_project_id": "d42d3394-bffe-442b-ba37-e1d2bf55edce",
+      "app_service_id": "5d4c2e23-6fd4-43ed-9aac-310e8b75cfff",
+      "postgres_source": "supabase-or-other-dependencies-to-audit",
+      "storage_source": "multiple-Railway-volumes",
+      "target_status": "not-cut-over"
+    },
+    {
+      "logical_project": "hillstreet",
+      "railway_project_id": null,
+      "app_service_id": null,
+      "postgres_source": "not-audited",
+      "storage_source": "not-audited",
+      "target_status": "not-cut-over"
+    },
+    {
+      "logical_project": "open-claw",
+      "railway_project_id": "d42d3394-bffe-442b-ba37-e1d2bf55edce",
+      "app_service_id": "f2f1a533-80a1-434d-a82b-3e9d23171c1b",
+      "postgres_source": "not-audited",
+      "storage_source": "openclaw-volume",
+      "target_status": "not-cut-over"
+    },
+    {
+      "logical_project": "open-teleset",
+      "railway_project_id": null,
+      "app_service_id": null,
+      "postgres_source": "not-audited",
+      "storage_source": "not-audited",
+      "target_status": "not-cut-over"
+    },
+    {
+      "logical_project": "open-tgate",
+      "railway_project_id": null,
+      "app_service_id": null,
+      "postgres_source": "not-audited",
+      "storage_source": "not-audited",
+      "target_status": "not-cut-over"
+    },
+    {
+      "logical_project": "open-automation",
+      "railway_project_id": null,
+      "app_service_id": null,
+      "postgres_source": "not-audited",
+      "storage_source": "not-audited",
+      "target_status": "not-cut-over"
+    }
+  ],
+  "orchestrator": {
+    "repository": "hillstreet-ph/master-runner",
+    "railway_project_id": "7edb2297-8141-4fe4-92a9-803e184c9d4d",
+    "runner_service_id": "ab378bb8-87d4-4064-81b8-e18317aafdbc",
+    "auto_deploy": false
+  },
+  "security": {
+    "reuse_user_pasted_keys": false,
+    "create_new_keys": false,
+    "rotate_keys": false,
+    "expose_db_to_open_internet": false,
+    "require_tls": true,
+    "require_source_ip_policy": true,
+    "require_scoped_cam_sts": true,
+    "require_separate_project_db_roles": true
+  },
+  "evidence": {
+    "tencent_connection": "not-authenticated-to-international-account",
+    "tencent_postgres_instance": "not_verified",
+    "tencent_cos_bucket": "not_verified",
+    "railway_service_health": "control_plane_last_deployment_only",
+    "supabase_storage_quota": "unresolved",
+    "supabase_legacy_singapore_retained": true,
+    "openconnect_railway_postgres_retained": true
+  },
+  "gates": {
+    "allow_new_paid_resources": false,
+    "allow_automatic_cutover": false,
+    "allow_source_deletion": false,
+    "allow_storage_object_deletion": false,
+    "allow_automatic_creds_change": false,
+    "allow_unapproved_egress": false,
+    "source_backup_verified": false,
+    "destination_pg_restore_verified": false,
+    "object_checksum_parity_verified": false,
+    "auth_compatibility_verified": false,
+    "railway_to_tencent_tls_and_network_verified": false,
+    "rollback_drill_passed": false,
+    "per_project_app_canary_passed": false
+  }
+}
