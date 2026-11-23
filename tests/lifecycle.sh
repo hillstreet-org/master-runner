@@ -49,7 +49,7 @@ chmod +x "$tmp/run.sh"
 (
   cd "$tmp"
   export PATH="$tmp:$PATH" GITHUB_RUNNER_PAT=dummy CALLS="$tmp/calls"
-  bash ./entrypoint.sh
+  exec bash ./entrypoint.sh
 ) &
 supervisor=$!
 for attempt in {1..50}; do
