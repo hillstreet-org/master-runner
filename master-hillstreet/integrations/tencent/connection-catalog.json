@@ -1,0 +1,99 @@
+{
+  "schema": "master-hillstreet.tencent-agent-fabric/v1",
+  "owner": "master-hillstreet",
+  "default_country": "Hong Kong SAR",
+  "default_region": "ap-hongkong",
+  "state": "connection-catalog-and-gates",
+  "endpoints": [
+    {
+      "id": "tencent-cloudbase-intl",
+      "service": "Tencent CloudBase",
+      "transport": "streamable-http",
+      "url": "https://tcb-api.tencentcloud.com/mcp/v1",
+      "authentication": "OAuth 2.1 interactive",
+      "client": "OpenCode",
+      "client_installed": true,
+      "client_configured": true,
+      "client_discovery": "needs authentication",
+      "account_authorized": false,
+      "scope": "CloudBase environments only; not general COS/CVM/DTS inventory",
+      "connection_ownership": "interactive operator OAuth"
+    },
+    {
+      "id": "tencent-lighthouse-workbuddy",
+      "service": "Tencent Lighthouse",
+      "transport": "mcp",
+      "url": "https://lightai.cloud.tencent.com/workbuddy/mcp",
+      "authentication": "OAuth to be verified",
+      "client": "private ChatGPT plugin",
+      "plugin_id": "plugins_6b03ba3d53cc8191ac3cbadcd520fe9d",
+      "client_configured": "plugin-manifest",
+      "account_authorized": false,
+      "scope": "Lighthouse expert capability only"
+    },
+    {
+      "id": "tencent-cos",
+      "service": "Tencent COS and CI",
+      "transport": "Tencent official COS MCP",
+      "url": null,
+      "authentication": "scoped Tencent CAM / temporary STS credentials via trusted vault",
+      "client": "future restricted gateway",
+      "client_configured": false,
+      "account_authorized": false,
+      "scope": "per-bucket object read/list, write only after approved restore test"
+    },
+    {
+      "id": "tencent-core-api",
+      "service": "Tencent CVM / Lighthouse / COS / DTS inventory",
+      "transport": "official Tencent Cloud API 3.0 SDK",
+      "url": null,
+      "authentication": "CAM minimum permissions / short-lived STS",
+      "client": "future restricted gateway",
+      "client_configured": false,
+      "account_authorized": false,
+      "scope": "read-only discovery across existing regions"
+    }
+  ],
+  "access": {
+    "gateway_architecture": "one logical authorized management gateway with separate connectors; not one credential shared with all agents",
+    "bind_public_unauthenticated_mcp": false,
+    "shared_root_admin_credentials": false,
+    "legacy_credentials_imported": false,
+    "minimum_scopes": true,
+    "environment_specific_permissions": true,
+    "private_key_in_manifest": false,
+    "credential_vault_ref_only": true,
+    "production_mutations_enabled": false
+  },
+  "orchestration": {
+    "runner_repository": "hillstreet-ph/master-runner",
+    "existing_railway_runner_project": "7edb2297-8141-4fe4-92a9-803e184c9d4d",
+    "new_runner_provisioning": false,
+    "project_manifest": "master-hillstreet/config/projects.json",
+    "agent_pipeline": [
+      "inventory",
+      "planner",
+      "reviewer",
+      "tester",
+      "fixer-proposed-pr",
+      "security-validator",
+      "staging-canary",
+      "human-reviewed-release",
+      "rollback-monitor"
+    ],
+    "per_project_queues": true,
+    "prod_automerge_unreviewed": false,
+    "prod_autodeploy_enabled": false,
+    "model_selection": "verified free entitlement first",
+    "paid_fallback_enabled": false
+  },
+  "migration": {
+    "source_region": "ap-singapore",
+    "target_region": "ap-hongkong",
+    "inventory_manifest": "master-hillstreet/tencent-migration/config/region-migration.json",
+    "source_deletion_enabled": false,
+    "network_transfer_enabled": false,
+    "restore_test_verified": false,
+    "region_cutover_enabled": false
+  }
+}
