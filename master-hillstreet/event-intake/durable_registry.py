@@ -48,13 +48,15 @@ class SQLiteDeliveryRegistry(InMemoryDeliveryRegistry):
         if self.path.exists() and not self.path.is_file():
             raise ValueError("Database location must be a regular file")
 
-        # Pre-create owner-only; SQLite later opens it without weakening mode.
-        fd = os.open(str(self.path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600) if not self.path.exists() else None
-        if fd is not None:
+        # Atomic, concurrent-safe open. Never follow a replaced symlink.
+        flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0)
+        fd = os.open(str(self.path), flags, 0o600)
+        try:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                raise ValueError("Database must be a regular file")
+            os.fchmod(fd, 0o600)
+        finally:
             os.close(fd)
-        if self.path.is_symlink():
-            raise ValueError("Symlink path is forbidden")
-        os.chmod(self.path, 0o600)
         with self._connect() as db:
             db.execute("CREATE TABLE IF NOT EXISTS deliveries ("
                        "delivery_digest TEXT PRIMARY KEY, expires_at INTEGER NOT NULL)")
