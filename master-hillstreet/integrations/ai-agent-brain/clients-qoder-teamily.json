@@ -1,0 +1,101 @@
+{
+  "schema": "hillstreet.agent-brain-clients/v1",
+  "parent": "master-hillstreet",
+  "region": "ap-hongkong",
+  "state": "registration-only-sync-disabled",
+  "agent_brain": {
+    "docker_image": "hillstreet/ai-agent-brain:latest",
+    "digest": "sha256:aad9d64c0c49c359924653747717d8e3d6bafcdceffdaee56cc6a628ed0d06c1",
+    "verified_image_architecture": [
+      "linux/arm64"
+    ],
+    "runtime_deployed": false,
+    "endpoint_verified": false,
+    "shared_knowledge_sync_enabled": false
+  },
+  "clients": [
+    {
+      "id": "codex",
+      "type": "local-ai-coding-agent",
+      "lighthouse_skill_verified": true,
+      "lighthouse_skill_sha256_prefix": "f29e292911d5768d",
+      "brain_connection_verified": false
+    },
+    {
+      "id": "opencode",
+      "type": "local-ai-coding-agent",
+      "lighthouse_skill_verified": true,
+      "lighthouse_skill_sha256_prefix": "f29e292911d5768d",
+      "brain_connection_verified": false
+    },
+    {
+      "id": "openclaw",
+      "type": "railway-agent-and-local-skills",
+      "lighthouse_skill_verified": true,
+      "lighthouse_skill_sha256_prefix": "f29e292911d5768d",
+      "brain_connection_verified": false
+    },
+    {
+      "id": "hermes",
+      "type": "open-system-hermes-fork-and-local-skills",
+      "lighthouse_skill_installed_prior_session": true,
+      "brain_connection_verified": false
+    },
+    {
+      "id": "qoder",
+      "type": "macos-ide-agent",
+      "lighthouse_skill_verified": true,
+      "lighthouse_skill_sha256_prefix": "f29e292911d5768d",
+      "skill_location": "~/.qoder/skills/@tencent-adm/tencent-lighthouse-expert",
+      "brain_connection_verified": false
+    },
+    {
+      "id": "teamily",
+      "type": "railway-team-ai-runtime",
+      "railway_project": "d42d3394-bffe-442b-ba37-e1d2bf55edce",
+      "railway_service": "4fbe7a4e-6376-451f-8c4d-8e9acf5daf5a",
+      "railway_volume": "teamily-runtime-data",
+      "ai_engineer_plugin_connected": true,
+      "ai_engineer_readiness": "connector-call-returned-error",
+      "brain_connection_verified": false
+    }
+  ],
+  "knowledge_contract": {
+    "enabled": false,
+    "mode": "asynchronous-referenced-artifacts",
+    "system_of_record": "versioned-per-project-knowledge-inventory",
+    "workspace_separation": true,
+    "project_scope_required": true,
+    "sharing": "explicit-approved-nonsecret-data-only",
+    "allow_cross_project_private_data": false,
+    "allow_shared_api_credentials": false,
+    "allow_raw_agent_personal_memories": false,
+    "merge_policy": "idempotent document revision plus provenance and conflict review",
+    "event_delivery": "outbox-with-retries-after-recovery",
+    "write_authority": "scoped-project-service-identity",
+    "read_authority": "least-privilege-project-specific",
+    "data_residency": "target Hong Kong pending verified deployment",
+    "source_ids": [
+      "github",
+      "sentry",
+      "linear",
+      "approved-agent-output"
+    ],
+    "source_retention": "per-project-policy",
+    "sync_cadence": "not-configured",
+    "webhooks_verified": false,
+    "object_storage_verified": false,
+    "health_check_verified": false
+  },
+  "gates": {
+    "approved_tencent_host": false,
+    "verified_brain_health": false,
+    "verified_amd64_or_compatible_arm64_runtime": false,
+    "teamily_agent_api_confirmed": false,
+    "qoder_agent_api_confirmed": false,
+    "project_acl_tests_passed": false,
+    "backups_restored": false,
+    "automatic_sync_enabled": false,
+    "new_paid_resources_enabled": false
+  }
+}
