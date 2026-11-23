@@ -1,0 +1,53 @@
+{
+  "schema": "hillstreet.ci-p0-evidence/v1",
+  "observed_on": "2026-11-23",
+  "repository": "hillstreet-ph/master-runner",
+  "source": "authorized Mac gh api read-only",
+  "railway": {
+    "master_runner_service_state": "online",
+    "last_deployment": "SUCCESS",
+    "note": "Platform deployment state is not evidence a GitHub Actions job ran"
+  },
+  "github": {
+    "repository_actions": {
+      "enabled": true,
+      "allowed_actions": "all",
+      "verified": true
+    },
+    "repository_visible_self_hosted_runner_count": 0,
+    "organization_actions_settings": {
+      "read_status": "403 forbidden"
+    },
+    "organization_runner_inventory": {
+      "read_status": "403 forbidden"
+    },
+    "recent_pr_runs": {
+      "sample_count": 5,
+      "conclusion": "startup_failure",
+      "job_execution_verified": false,
+      "example_run_ids": [
+        45155444620,
+        45155222352,
+        45155213978,
+        45154078033,
+        45151947536
+      ]
+    },
+    "manual_runner_smoke": {
+      "run_id": 45081387456,
+      "workflow": "runner-smoke.yml",
+      "status": "queued",
+      "job_count": 0
+    }
+  },
+  "diagnostic_conclusion": "CI execution blocked before jobs start, precise cause unverified. Admin rights needed for organization runner groups and Actions policies. Do not assume billing cause.",
+  "tracked_linear_issue": "KAI-18",
+  "remediation_gates": [
+    "Inspect organization Actions policy and runner-group access as authorized admin",
+    "Verify runner registration and labels against workflow runs-on",
+    "Verify org/enterprise usage restrictions and GitHub billing separately",
+    "Run a smoke job that actually starts and returns logs",
+    "Only then enable more automated agent jobs or release checks"
+  ],
+  "mutations_performed": false
+}
