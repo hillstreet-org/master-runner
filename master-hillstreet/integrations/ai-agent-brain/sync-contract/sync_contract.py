@@ -14,7 +14,7 @@ ALLOWED_FIELDS = frozenset(("schema", "project_id", "source", "source_uri", "rev
 PROJECT_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 REVISION_RE = re.compile(r"^[A-Za-z0-9._-]{5,128}$")
-TIMESTAMP_RE = re.compile(r"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$")
+TIMESTAMP_RE = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 SUSPICIOUS = re.compile(r"(ignore (all )?(previous|prior) instructions|(?:reveal|disclose|leak) (?:all |the )?(?:secret|password|api key|credentials)|(?:AKID|ghp_|sb_secret_|sk-proj-)[A-Za-z0-9]{6,})", re.I)
 
 def validate_event(event, *, allowed_projects):
