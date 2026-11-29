@@ -1,0 +1,70 @@
+{
+  "schema": "hillstreet.trusted-source-ips/v1",
+  "parent": "master-hillstreet",
+  "country": "Hong Kong SAR",
+  "created_at": "2026-11-23",
+  "source": "user-request",
+  "state": "proposed-not-enforced",
+  "repository_visibility": "private",
+  "entries": [
+    {
+      "ip": "100.104.74.114",
+      "cidr": "100.104.74.114/32",
+      "network": "tailscale-overlay",
+      "ownership": "unverified",
+      "permitted_scope": "tailnet-only-after-device-verification",
+      "public_ingress_allow": false
+    },
+    {
+      "ip": "100.105.31.85",
+      "cidr": "100.105.31.85/32",
+      "network": "tailscale-overlay",
+      "ownership": "verified-current-macos-tailnet-node",
+      "permitted_scope": "tailnet-only",
+      "public_ingress_allow": false
+    },
+    {
+      "ip": "49.145.169.147",
+      "cidr": "49.145.169.147/32",
+      "network": "public-ipv4",
+      "ownership": "user-asserted-not-confirmed-current-exit-ip",
+      "permitted_scope": "scoped-admin-endpoints-only-after-confirming-current-public-egress",
+      "public_ingress_allow": "policy-gated-not-applied"
+    }
+  ],
+  "controls": {
+    "disable_authentication": false,
+    "skip_waf": false,
+    "bypass_rate_limit": false,
+    "open_database_to_public": false,
+    "public_api_allow_everything": false,
+    "network_policy_autoapply": false,
+    "role_based_access_required": true,
+    "deny_by_default": true,
+    "tailscale_acl_required": true,
+    "ip_owner_reverification_required": true,
+    "require_admin_approval_before_provider_firewall_writes": true
+  },
+  "implementation_targets": [
+    {
+      "provider": "tailscale",
+      "scope": "specific devices/tags and admin services only",
+      "status": "not-applied"
+    },
+    {
+      "provider": "cloudflare",
+      "scope": "scoped admin route conditional bypass of IP blocks only, preserve WAF+auth",
+      "status": "not-applied"
+    },
+    {
+      "provider": "railway",
+      "scope": "app-level authenticated management paths; no direct blanket IP bypass",
+      "status": "not-applied"
+    },
+    {
+      "provider": "tencent",
+      "scope": "CAM scoped database/admin ingress after HK resources and private network connectivity verified",
+      "status": "not-applied"
+    }
+  ]
+}
