@@ -1,0 +1,47 @@
+{
+  "schema": "hillstreet.agent-brain-integration/v1",
+  "parent": "master-hillstreet",
+  "default_language": "en",
+  "new_tencent_region": "ap-hongkong",
+  "state": "registered-disabled",
+  "source_verified_at": "2026-11-23",
+  "image": {
+    "provider": "docker-hub",
+    "namespace": "hillstreet",
+    "repository": "ai-agent-brain",
+    "tag": "latest",
+    "reference": "hillstreet/ai-agent-brain:latest",
+    "digest": "sha256:aad9d64c0c49c359924653747717d8e3d6bafcdceffdaee56cc6a628ed0d06c1",
+    "tag_is_mutable": true,
+    "verified_architectures": [
+      "linux/arm64"
+    ],
+    "verified_amd64": false,
+    "security_scan_verified": false,
+    "provenance_verified": false,
+    "readiness": "registry-verified-runtime-not-tested"
+  },
+  "integration": {
+    "role": "shared-agent-knowledge-and-memory-component",
+    "logical_name": "master-hillstreet-hk-prod-agent-brain",
+    "runtime": "not-assigned",
+    "cloud_host": "not-provisioned",
+    "single_parent": "master-hillstreet",
+    "project_isolation": "required",
+    "storage_migration": "unverified",
+    "model_keys_attached": false,
+    "public_endpoint": false,
+    "deployment_enabled": false,
+    "automated_sync_enabled": false,
+    "shared_live_production_data": false
+  },
+  "required_before_deploy": [
+    "confirm target runtime architecture or publish independently verified linux/amd64 build",
+    "verify image provenance and image scan",
+    "inspect image runtime ports, persistent storage requirements, health checks and license",
+    "verify exact app database and migrations without copying secrets",
+    "configure least-privilege per-project secrets and permissions via authorized vault",
+    "validate rollback and data restoration",
+    "verify zero-unapproved-cost budget"
+  ]
+}

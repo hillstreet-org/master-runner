@@ -1,0 +1,51 @@
+{
+  "schema": "hillstreet.open-connect-deferred-recovery/v1",
+  "parent": "master-hillstreet",
+  "new_tencent_region": "ap-hongkong",
+  "status": "blocked-until-verified-hongkong-postgresql-migration",
+  "application_report": "user-reports-not-working",
+  "state_source": "reported-vs-platform-deployment-distinguished",
+  "assets": {
+    "github": "hillstreet-ph/open-connect",
+    "docker_hub": "hillstreet/open-connect",
+    "railway_project": "0a87be1b-4e00-42a2-94b6-a2f79e0eed2b",
+    "railway_application_service": "bcf78b0e-a637-4382-88ce-0297dafbca63",
+    "railway_database_service": "cb79d9af-8a1d-46ba-9de3-0065ab5fa6f8",
+    "railway_database_image": "ghcr.io/railwayapp-templates/postgres-ssl:18",
+    "railway_persistent_volume": "postgres-volume",
+    "railway_last_deployments": "SUCCESS; health not established",
+    "supabase_project": "huadtiuuoiriqrjpjxhr",
+    "supabase_region": "ap-southeast-1",
+    "supabase_schema": "open_connect",
+    "supabase_schema_table_count": 3
+  },
+  "migration": {
+    "destination_type": "managed-postgresql",
+    "proposed_tencent_service": "TencentDB for PostgreSQL",
+    "destination_region": "ap-hongkong",
+    "destination_verified": false,
+    "destination_created": false,
+    "migration_completed": false,
+    "source_database_authority": "unverified; Railway Postgres and Supabase open_connect both exist",
+    "requires_dual_database_reconciliation": true,
+    "cos_role": "encrypted immutable backup/object store only",
+    "backup_consistent": false,
+    "restore_verified": false,
+    "permissions_and_rls_reviewed": false,
+    "app_canary_passed": false,
+    "defer_application_repair_until_database_transfer_proven": true,
+    "service_deletion_allowed": false,
+    "app_auto_deploy_enabled": false,
+    "database_write_operations_allowed": false
+  },
+  "preconditions": [
+    "map live connection without printing variable values",
+    "inventory both Railway Postgres and Supabase open_connect schemas",
+    "identify authoritative tables and referential dependencies",
+    "confirm TencentDB Hong Kong account, instance, version, pricing and network",
+    "independent encrypted backup of both databases with tested restores",
+    "staged schema/extensions/roles/RLS and data parity tests",
+    "application canary with rollback to Railway/Supabase",
+    "only after success and separate deletion review decommission duplicates"
+  ]
+}
