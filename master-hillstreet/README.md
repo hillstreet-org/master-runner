@@ -1,6 +1,6 @@
 # master-hillstreet — Hong Kong-first governance
 
-**Current state:** a static project/agent governance plan in the *existing* master-runner repository. It does **not** create a second orchestration service, a Kubernetes cluster, eight independently running agents, an AI model subscription, or an automatic production deployment.
+**Current state:** a static project/agent governance plan in the *existing* master-runner repository. It does **not** create a second orchestration service, a Kubernetes cluster, nine independently running agents, an AI model subscription, or an automatic production deployment.
 
 ## Identity and region policy
 
@@ -12,11 +12,12 @@
 
 ## Current catalogue
 
-This provisional eight-project engineering scope is drawn from existing verified GitHub repositories and Sentry slugs. It is not a claim that all eight projects have working, independently deployed runners.
+This provisional nine-project engineering scope is drawn from verified GitHub repositories and available integration mappings. It is not a claim that all nine projects have working, independently deployed runners.
 
 | Project | GitHub | Sentry | DockerHub |
 |---|---|---|---|
 | hillstreet | hillstreet-ph/hillstreet | hillstreet | not verified |
+| master-kanor-case | hillstreet-ph/master-kanor-case | not verified | not verified |
 | open-box | hillstreet-ph/open-box | open-box | hillstreet/open-box |
 | open-connect | hillstreet-ph/open-connect | open-connect | hillstreet/open-connect |
 | open-system | hillstreet-ph/open-system | open-system | hillstreet/open-system |
@@ -55,7 +56,7 @@ Model availability, quotas and prices are not assumed. Prefer currently verified
 
 ### Hong Kong deployment choices
 
-Do **not** provision Tencent TKE merely because eight projects exist. Managed Kubernetes can incur management, VM, load balancer and disk costs. First validate the existing Railway workloads, account billing limits, Hong Kong resource entitlements and per-project load. If a cluster is warranted later, design namespace/service-account isolation, network policies, GitOps delivery, quotas and tested backups; do not treat that future design as deployed infrastructure.
+Do **not** provision Tencent TKE merely because nine projects exist. Managed Kubernetes can incur management, VM, load balancer and disk costs. First validate the existing Railway workloads, account billing limits, Hong Kong resource entitlements and per-project load. If a cluster is warranted later, design namespace/service-account isolation, network policies, GitOps delivery, quotas and tested backups; do not treat that future design as deployed infrastructure.
 
 ### Migration and database boundaries
 

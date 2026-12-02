@@ -20,7 +20,7 @@ def validate(projects, policy):
     if projects.get('scope')!='catalog-and-control-plan-only':errors.append('No active deployments permitted in catalog')
     seen_project=set();seen_queue=set();seen_workspace=set();names=set()
     records=projects.get('projects')
-    if not isinstance(records,list) or len(records)!=8:errors.append('Exactly eight mapped project records required');records=records if isinstance(records,list) else []
+    if not isinstance(records,list) or len(records)!=9:errors.append('Exactly nine mapped project records required');records=records if isinstance(records,list) else []
     for p in records:
         if not isinstance(p,dict):errors.append('Project must be an object');continue
         slug=p.get('slug');name=p.get('logical_name')
@@ -30,7 +30,7 @@ def validate(projects, policy):
         if name in names:errors.append('Duplicate logical resource name')
         names.add(name)
         if p.get('repository')!='hillstreet-ph/'+str(slug):errors.append('Unexpected GitHub repository mapping')
-        if p.get('sentry_slug')!=slug:errors.append('Sentry mapping mismatch')
+        if 'sentry_slug' not in p or p['sentry_slug'] not in (slug, None):errors.append('Sentry mapping mismatch')
         runner=p.get('runner',{})
         if not isinstance(runner,dict):errors.append('Missing runner mapping');continue
         queue=runner.get('queue');workspace=runner.get('workspace')
@@ -64,6 +64,6 @@ def main():
     args=ap.parse_args()
     problems=validate(json.loads(args.projects.read_text()),json.loads(args.policy.read_text()))
     for p in problems:print('FAIL',p)
-    if not problems:print('PASS Hong Kong-first governance / eight isolated project namespaces')
+    if not problems:print('PASS Hong Kong-first governance / nine isolated project namespaces')
     return bool(problems)
 if __name__=='__main__':raise SystemExit(main())
