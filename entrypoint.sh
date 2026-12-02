@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-: "${GITHUB_RUNNER_PAT:?Set GITHUB_RUNNER_PAT as a protected Railway variable}"
+: "${GITHUB_RUNNER_PAT:?Set GITHUB_RUNNER_PAT as a protected host secret}"
 RUNNER_ORG="${RUNNER_ORG:-hillstreet-ph}"
 RUNNER_LABELS="${RUNNER_LABELS:-hillstreet-railway}"
 RUNNER_NAME_PREFIX="${RUNNER_NAME_PREFIX:-master-runner}"
+RUNNER_GROUP="${RUNNER_GROUP:-}"
 
 if [[ ! "$RUNNER_ORG" =~ ^[A-Za-z0-9][A-Za-z0-9-]*$ ]] || [[ ! "$RUNNER_LABELS" =~ ^[A-Za-z0-9_-]+(,[A-Za-z0-9_-]+)*$ ]]; then
   echo 'Invalid runner organization or labels' >&2
@@ -52,6 +53,11 @@ trap cleanup EXIT
 trap 'exit 143' TERM
 trap 'exit 130' INT
 
+group_args=()
+if [[ -n "$RUNNER_GROUP" ]]; then
+  group_args=(--runnergroup "$RUNNER_GROUP")
+fi
+
 registration_token="$(api_token registration)"
 ./config.sh --unattended \
   --url "https://github.com/${RUNNER_ORG}" \
@@ -59,10 +65,11 @@ registration_token="$(api_token registration)"
   --name "$RUNNER_NAME" \
   --work _work \
   --labels "$RUNNER_LABELS" \
+  "${group_args[@]}" \
   --replace
 registered=true
 unset registration_token
 
-./run.sh &
+env -u GITHUB_RUNNER_PAT ./run.sh &
 runner_pid=$!
 wait "$runner_pid"
