@@ -74,6 +74,34 @@
       "docker_build": "unverified-daemonless",
       "deployment": "manual-release-gate",
       "enabled": false
+    },
+    {
+      "id": "hillstreet",
+      "repository": "hillstreet-ph/hillstreet",
+      "workspace": "/data/project-runners/hillstreet",
+      "separate_queue": "hillstreet",
+      "capabilities": [
+        "lint",
+        "test",
+        "review"
+      ],
+      "docker_build": "unverified-daemonless",
+      "deployment": "manual-release-gate",
+      "enabled": false
+    },
+    {
+      "id": "master-kanor-case",
+      "repository": "hillstreet-ph/master-kanor-case",
+      "workspace": "/data/project-runners/master-kanor-case",
+      "separate_queue": "master-kanor-case",
+      "capabilities": [
+        "lint",
+        "test",
+        "review"
+      ],
+      "docker_build": "unverified-daemonless",
+      "deployment": "manual-release-gate",
+      "enabled": false
     }
   ]
 }
