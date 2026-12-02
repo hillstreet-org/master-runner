@@ -26,6 +26,19 @@
       }
     },
     {
+      "slug": "master-kanor-case",
+      "logical_name": "master-kanor-case-hk-prod-web",
+      "repository": "hillstreet-ph/master-kanor-case",
+      "sentry_slug": null,
+      "docker_repository": null,
+      "railway_project": null,
+      "runner": {
+        "queue": "master-kanor-case",
+        "workspace": "/data/project-runners/master-kanor-case",
+        "enabled": false
+      }
+    },
+    {
       "slug": "open-box",
       "logical_name": "open-box-hk-prod-app",
       "repository": "hillstreet-ph/open-box",
