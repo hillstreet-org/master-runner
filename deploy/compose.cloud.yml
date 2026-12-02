@@ -1,0 +1,20 @@
+services:
+  runner:
+    image: ${MASTER_RUNNER_IMAGE:?Set MASTER_RUNNER_IMAGE to a verified image digest}
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 45s
+    env_file:
+      - ${MASTER_RUNNER_ENV_FILE:?Set MASTER_RUNNER_ENV_FILE to a protected host file}
+    environment:
+      RUNNER_ORG: ${RUNNER_ORG:-hillstreet-ph}
+      RUNNER_GROUP: ${RUNNER_GROUP:?Set a restricted GitHub runner group}
+      RUNNER_LABELS: ${RUNNER_LABELS:-hillstreet-cloud-shell}
+      RUNNER_NAME_PREFIX: master-runner-cloud
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
